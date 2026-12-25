@@ -1,137 +1,79 @@
-# DanSnap Archive
+# DanSnap Archive 48K — v1.0 MAX
 
-Gestor independiente de partidas guardadas para ZX Spectrum 48K y Dandanator Mini / Multiply.
+Gestor de partidas para ZX Spectrum 48K con Dandanator Mini / Multiply compatible, inspirado en los antiguos dispositivos de captura de memoria. Guarda, comprime, recupera y organiza snapshots en la flash del cartucho, sin depender de una microSD para guardar partidas.
 
-## Versión 0.4 experimental
+![Menú del gestor con entradas de ejemplo](versions/1.0-48k/MENU_PREVIEW.png)
 
-- Cinco slots de guardado permanente en memoria flash.
-- Nombres personalizados de hasta 16 caracteres.
-- Compresión RLE/LZ ejecutada directamente por el Z80.
-- Verificación de integridad mediante CRC32.
-- Compatible con juegos cargados desde cinta.
-- No necesita microSD para guardar partidas.
+## Funciones
 
-## Descarga
+- 356 KiB de almacenamiento dinámico para partidas, de una flash total de 512 KiB.
+- Compresión automática y nombres de hasta 16 caracteres.
+- Guardado, restauración, borrado individual y contador de espacio.
+- Catálogo redundante y comprobaciones CRC32.
+- Exportación e importación de partidas mediante audio.
+- Volcado completo de la flash por MIC, hasta aproximadamente 4× en datos.
+- Importación por EAR en velocidad normal, 1,43× o 1,78×.
+- Herramientas HTML autónomas para Windows, Linux y otros sistemas con navegador moderno.
 
-https://github.com/juanpuertolla/dansnap-archive/releases
+## Descarga e instalación
 
-## Distribución de memoria
+Descarga la release [**v1.0-48k**](https://github.com/juanpuertolla/dansnap-archive/releases/tag/v1.0-48k) y descomprime el ZIP. Necesitas un ZX Spectrum 48K y un Dandanator de 512 KiB compatible con DanSnap. Se ha probado en un ZX Spectrum + (48K) con Multiply Plus V2; no se garantiza compatibilidad con todas las revisiones.
 
-| Concepto | Capacidad |
-|---|---:|
-| Flash total | 512 KiB |
-| DanSnap Archive | 240 KiB |
-| DanSnap original | 64 KiB |
-| Multiply | 32 KiB |
-| Menú, diagnóstico y cabecera | 32 KiB + 300 bytes |
-| Espacio libre para juegos comprimidos | 143,7 KiB |
+En Dandanator ROM Generator 10.4.3 crea un ROMSET nuevo con estas tres entradas, **en este orden**:
 
-Cada uno de los cinco slots admite hasta 40 KiB de datos comprimidos.
+1. DanSnap original 48K (Extras).
+2. DanSnap Archive 48K 1.0 MAX (MLD incluido).
+3. Launch Multiply (Extras).
 
-## Instalación
+No añadas juegos ni cambies el orden. MAX reserva todo el espacio posible para partidas. Transfiere el ROMSET al dispositivo mediante Multiply o el método compatible con tu equipo.
 
-Utilizar Dandanator ROM Generator 10.4.3.
+**Importante:** reprogramar la flash borra las partidas existentes. Realiza primero una copia de seguridad.
 
-Añadir los MLD exactamente en este orden:
+## Uso rápido
 
-1. DanSnap original 48K.
-2. DanSnap Archive 0.4.
-3. Launch Multiply.
+Carga un juego desde cinta o EAR. Con el programa en ejecución, pulsa el botón rojo y realiza una captura en DanSnap original. Después vuelve al menú con RESET, abre DanSnap Archive y pulsa S para guardarla con un nombre.
 
-Opcionalmente, añadir juegos de 48K en formato Z80 con la compresión activada.
-
-Mapa de bancos de 16 KiB requerido:
-
-- Banco 0: menú.
-- Bancos 1–9: juegos comprimidos, con 300 bytes reservados.
-- Bancos 10–11: Multiply.
-- Bancos 12–26: DanSnap Archive.
-- Bancos 27–30: DanSnap original.
-- Banco 31: diagnóstico.
-
-Verificar esta distribución antes de transferir el ROMSET.
-
-## Guardar una partida
-
-1. Cargar un juego desde cinta.
-2. Realizar una captura mediante el botón rojo y DanSnap original.
-3. Regresar al menú del Dandanator.
-4. Entrar en DanSnap Archive.
-5. Seleccionar un slot del 1 al 5.
-6. Pulsar S (Save).
-7. Escribir un nombre y pulsar ENTER.
-8. Esperar a que termine el cálculo del tamaño comprimido.
-9. Cuando el borde esté amarillo, pulsar ENTER para confirmar.
-10. Cuando el borde esté verde, pulsar RESET.
-
-## Recuperar una partida
-
-1. Entrar en DanSnap Archive.
-2. Seleccionar el slot deseado.
-3. Pulsar L (Load).
-4. Esperar al borde amarillo y confirmar con ENTER.
-5. Esperar al borde verde.
-6. Pulsar RESET.
-7. Entrar en DanSnap original y seleccionar Launch Snapshot.
-
-## Colores del borde
-
-| Color | Estado |
+| Tecla | Acción |
 |---|---|
-| Blanco | Preparado |
-| Azul | Procesando |
-| Amarillo | Esperando confirmación |
-| Verde | Operación correcta |
-| Rojo | Error o tamaño excedido |
-| Cian | No hay captura activa |
-| Magenta | Archivo o distribución de memoria inválidos |
+| Q / A | Subir / bajar |
+| S | Guardar captura como nueva partida |
+| L | Restaurar la partida seleccionada |
+| D | Borrar (segunda D confirma) |
+| C | Comprobar presencia de captura y archivo |
+| B | Exportar flash completa por audio |
+| E | Exportar partida seleccionada por audio |
+| I | Importar partida por audio |
 
-IMPORTANTE: no apagar ni reiniciar el Spectrum mientras el borde esté azul.
+Después de una restauración correcta, pulsa RESET amarillo y selecciona Launch Snapshot en DanSnap original. No interrumpas una operación de escritura.
 
-La tecla C permite comprobar la presencia de las capturas.
+## Herramientas para PC
 
-## Pruebas en hardware real
+- **PARTIDAS.html** (0.8.2): WAV de exportación → DSA; DSA → WAV de importación; ROM MAX → DSA individuales.
+- **RECIBIR_ROM.html** (0.8.2): WAV de copia completa → ROM de 524 288 bytes verificada.
 
-| Juego | Tamaño | Resultado |
-|---|---:|---|
-| Knight Lore | 35 KiB | Guardado y restaurado |
-| Cobra | 36 KiB | Guardado correctamente |
-| Three Weeks in Paradise | Más de 40 KiB | Excede la capacidad del slot |
+Los datos se procesan localmente. Consulta el [manual completo](MANUAL.md), con instalación, velocidades, solución de problemas y mantenimiento.
 
-## Limitaciones
+## Capacidad y limitaciones
 
-- Solo snapshots de 48K.
-- Máximo de 40 KiB comprimidos por slot.
-- La captura desde juegos ejecutados mediante Launch Multiply no funciona en las pruebas realizadas.
-- No permite exportar snapshots a microSD.
-- Instalar un nuevo ROMSET puede borrar las partidas existentes.
-- Versión experimental, pendiente de ampliar las pruebas en hardware real.
+Una captura lógica ocupa 64 KiB antes de comprimir. Cada archivo consume sectores de 4 KiB según su tamaño comprimido. No hay un número fijo de slots: el límite teórico es 89 entradas de un sector, pero los juegos suelen necesitar varios sectores. Una captura que no comprime requiere hasta 68 KiB. No queda espacio reservado a juegos Z80 adicionales.
 
-## Próximas versiones
+Esta versión es exclusivamente 48K. No captura juegos lanzados desde Multiply en la configuración probada. Conviene capturar con el juego o programa en ejecución, no en BASIC inactivo. Los niveles y velocidades de audio dependen del hardware. Conserva copias fuera del Spectrum.
 
-- Asignación dinámica de memoria flash.
-- Eliminación del límite fijo de 40 KiB por partida.
-- Mayor número de slots.
-- Variantes sin Multiply.
-- Indicador de memoria libre.
-- Mejoras en la interfaz de guardado y recuperación.
+## Código y licencia
 
-## Código fuente y licencia
+El código fuente original, las herramientas HTML, el generador del MLD y las pruebas están incluidos. Para regenerar el MLD:
 
-El paquete de código fuente incluye los generadores del MLD, las rutinas de compresión y las herramientas de pruebas.
+```bash
+cd versions/1.0-48k
+python -m pip install -r requirements.txt
+python build_dansnap.py
+python test_ui.py
+```
 
-Código original bajo licencia CC BY-SA 4.0.
+La versión 1.0 conserva el código ejecutable de la 0.9.1 MAX; solo se actualiza el título del menú. Herramientas receptoras 0.8.2 sin cambios. El programa y herramientas de las versiones previas fueron probados en hardware real; la etiqueta 1.0 se verificó también mediante comparación binaria y prueba de menú en modelo.
 
-Proyecto independiente y no oficial. Créditos a los desarrolladores originales de Dandanator, DanSnap y Multiply: Dandare, mad3001 y overCLK.
-
-## English summary
-
-DanSnap Archive is an experimental snapshot manager for ZX Spectrum 48K and Dandanator.
-
-Version 0.4 provides five named, compressed save slots stored in flash memory, with CRC32 integrity verification and 143.7 KiB available for additional compressed games.
-
-Select a slot using keys 1–5, press S to save or L to load, and confirm with ENTER when the border turns yellow. Wait for the green border before resetting.
-
-Each slot currently supports up to 40 KiB of compressed data. Dynamic memory allocation is planned for future releases.
-
-Feedback and hardware compatibility reports are welcome!
+Proyecto independiente y no oficial. Consulta los [créditos y licencias de
+los proyectos originales](CREDITS.md), el [historial de cambios](CHANGELOG.md)
+y la [licencia completa CC BY-SA 4.0](LICENSE.txt). Los componentes de terceros
+conservan sus propios términos. No se incluyen juegos, snapshots comerciales,
+ROMSETs ni firmware de terceros.
