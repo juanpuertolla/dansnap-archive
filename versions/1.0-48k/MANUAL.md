@@ -1,116 +1,119 @@
-# Manual de usuario — DanSnap Archive 48K 1.0 MAX
+# User manual — DanSnap Archive 48K 1.0 MAX
 
-## 1. Antes de empezar
+**English | [Español](MANUAL.es.md) | [README](README.md)**
 
-DanSnap original captura el estado del Spectrum. DanSnap Archive guarda varias capturas en la memoria flash del Dandanator y las conserva tras apagar el equipo. No es necesario guardar las partidas en una microSD.
+## 1. Before you start
 
-Material: Spectrum 48K, Dandanator compatible de 512 KiB con DanSnap, Dandanator ROM Generator 10.4.3 y un método para transferir el ROMSET. Para transferencias de audio se necesita un PC, cable adecuado y un programa de grabación/reproducción como Audacity.
+The original DanSnap captures the Spectrum's state. DanSnap Archive stores multiple captures in the Dandanator's flash memory and retains them after power-off. A microSD card is not required for saving snapshots once the ROMSET has been installed.
 
-Si ya tienes partidas, exporta la flash y extrae sus DSA antes de instalar. No publiques copias de ROM ni partidas con contenido de terceros sin los derechos necesarios.
+You need a ZX Spectrum 48K, a compatible 512 KiB Dandanator with DanSnap, Dandanator ROM Generator 10.4.3 and a way to transfer the ROMSET. Audio transfers also require a computer, a suitable audio cable and recording/playback software such as Audacity.
 
-## 2. Instalar
+If you already have saved games, export the flash and extract their DSA files before installing. Do not redistribute ROM images or snapshots containing third-party material without the necessary rights.
 
-1. Abre ROM Generator y crea un conjunto nuevo.
-2. En Extras añade DanSnap original de 48K.
-3. Añade el MLD de DanSnap Archive 48K 1.0 MAX.
-4. En Extras añade Launch Multiply.
-5. Comprueba que solo hay esas tres entradas y en ese orden. Genera el ROMSET.
-6. Si usas Multiply, copia el ROMSET a una microSD compatible (FAT32) y transfiérelo desde su menú. Sigue las instrucciones del fabricante para otros métodos.
-7. Espera a que termine. Abre Archive: debe aparecer la lista vacía con 356 KiB libres.
+## 2. Installation
 
-La instalación sobrescribe el contenido anterior. No apagues ni reinicies durante la escritura.
+1. Open ROM Generator and create a new ROMSET.
+2. In Extras, add the original DanSnap 48K.
+3. Add the DanSnap Archive 48K 1.0 MAX MLD.
+4. In Extras, add Launch Multiply.
+5. Check that the ROMSET contains only those three entries, in that exact order, then generate it.
+6. If using Multiply, copy the ROMSET to a compatible FAT32 microSD card and transfer it from the Multiply menu. For other methods, follow the hardware manufacturer's instructions.
+7. Wait until the transfer is complete. Open Archive: the initial list should be empty, with 356 KiB free.
 
-## 3. Guardar y recuperar
+Installation overwrites previous flash contents. Do not switch off or reset the Spectrum during the write.
 
-Carga un juego desde cinta o EAR (o un programa propio en ejecución). Pulsa el botón rojo para entrar en DanSnap original y realizar la captura. Espera a que termine, pulsa RESET amarillo y abre Archive desde el menú principal.
+## 3. Saving and restoring
 
-- **S:** escribe un nombre (hasta 16 caracteres; SYMBOL SHIFT borra) y pulsa ENTER. El gestor mide, comprime y guarda automáticamente.
-- **Q/A:** mueve la selección por el listado. La fila amarilla es la elegida. El menú muestra hasta siete entradas desde la selección.
-- **L:** recupera la entrada seleccionada a DanSnap original. Al terminar en verde, pulsa RESET amarillo, entra en DanSnap original y elige Launch Snapshot.
-- **D:** elimina la entrada seleccionada. Confirma con otra D; cualquier otra tecla cancela.
-- **C:** comprueba la presencia de captura y archivo. L realiza la verificación completa del snapshot.
+Load a game from tape or via EAR (or run a program of your own). Press the red button to enter the original DanSnap and capture the running program. Wait until it finishes, press the yellow RESET button and open Archive from the main menu.
 
-Después de una operación finalizada, sigue el mensaje PULSE RESET PARA CONTINUAR.
+- **S — Save:** enter a name of up to 16 characters (SYMBOL SHIFT deletes a character) and press ENTER. The manager measures, compresses and saves the capture automatically.
+- **Q/A — Select:** move through the list. The yellow row is selected. Up to seven entries are displayed starting from the selection.
+- **L — Load:** restore the selected entry to the original DanSnap capture area. When the border turns green, press the yellow RESET button, enter original DanSnap and select Launch Snapshot.
+- **D — Delete:** delete the selected entry. Press D again to confirm; any other key cancels.
+- **C — Check:** check whether a capture and archive entry are present. L performs full snapshot verification.
 
-| Indicador | Significado |
+After a completed operation, follow `PULSE RESET PARA CONTINUAR` (press RESET to continue). The v1.0 menu and HTML tools have Spanish labels; translations are provided in this guide.
+
+| Border colour | Meaning |
 |---|---|
-| Azul | Trabajando o esperando audio |
-| Verde | Operación correcta |
-| Rojo | Error |
-| Cian | No hay captura activa |
-| Magenta | Archivo o mapa inválido |
+| Blue | Working or waiting for audio |
+| Green | Operation successful |
+| Red | Error |
+| Cyan | No active capture |
+| Magenta | Invalid archive or memory map |
 
-Las franjas amarillas/negras indican actividad de audio. No pulses RESET durante escrituras, restauraciones o importaciones.
+Yellow/black stripes indicate audio activity. Do not press RESET during flash writes, restores or imports.
 
-## 4. Espacio y compresión
+## 4. Storage and compression
 
-La flash tiene 512 KiB. El gestor usa 356 KiB (89 sectores de 4 KiB) para partidas, con el resto reservado a menú, herramientas, catálogo, captura activa y diagnóstico. No se pueden añadir juegos adicionales en MAX.
+The cartridge has 512 KiB of flash. The archive uses 356 KiB (89 sectors of 4 KiB) for saved snapshots. The remainder is reserved for the menu, tools, catalogue, active capture and diagnostics. No additional game entries can be added in MAX.
 
-Una captura tiene 64 KiB lógicos (RAM y ventana ROM). Se comprime automáticamente y ocupa un número variable de sectores. Por ejemplo, un flujo de 35 KiB suele ocupar 36 KiB asignados; 41 KiB, 44 KiB. Una captura no comprimible puede ocupar 68 KiB por metadatos y redondeo de sectores. El listado y el contador muestran espacio asignado, no solo el flujo comprimido.
+A logical capture contains 64 KiB (48 KiB RAM plus the ROM window). It is automatically compressed and occupies a variable number of sectors. For example, a 35 KiB compressed stream normally uses 36 KiB allocated; 41 KiB uses 44 KiB. An incompressible capture can require 68 KiB because of metadata and sector rounding. The list and counters report allocated space rather than just compressed stream length.
 
-No hay límite fijo de cinco partidas. Si no queda suficiente espacio, se avisa sin reemplazar las existentes. Borrar libera los sectores, sin necesidad de compactar.
+There is no fixed five-slot limit. If there is not enough free space, the manager reports an error without replacing existing entries. Deleting an entry frees its sectors without requiring compaction.
 
-El catálogo alterna entre dos sectores y utiliza CRC32. Los datos se verifican antes de publicar la entrada; esto mejora la protección, pero una interrupción de alimentación o avería puede provocar pérdida de datos. Haz backups periódicos.
+The catalogue alternates between two sectors and uses CRC32. Data is verified before an entry is committed. This helps protect existing entries but cannot guarantee recovery after power loss or hardware failure. Make regular backups.
 
-## 5. Exportar una partida al PC
+## 5. Exporting an individual snapshot to the PC
 
-1. Conecta MIC del Spectrum a la entrada de audio del PC.
-2. En Audacity graba mono, sin efectos, a 44,1 o 48 kHz en modos 1–3 o 96 kHz en modos 4–5.
-3. Selecciona la partida, pulsa E y elige la velocidad:
+1. Connect the Spectrum's MIC socket to the computer's audio input.
+2. In Audacity, record mono PCM without effects: 44.1 or 48 kHz for modes 1–3, or 96 kHz for modes 4–5.
+3. Select an entry, press E and choose a transfer rate:
 
-| Tecla | Velocidad aproximada de datos |
+| Key | Approximate data rate |
 |---|---|
 | 1 | Normal |
-| 2 | 1,4× |
-| 3 | 1,8× |
+| 2 | 1.4× |
+| 3 | 1.8× |
 | 4 | 3× |
 | 5 | 4× |
 
-ESPACIO cancela. Los factores de velocidad no incluyen las pausas, los pilotos ni la verificación.
-4. Espera borde verde; detén Audacity y exporta WAV PCM de 16 bits.
-5. Abre PARTIDAS.html, selecciona el WAV y pulsa Procesar archivo. La herramienta detecta la velocidad.
-6. Si la verificación CRC32 es correcta, guarda el DSA ofrecido.
+SPACE cancels. Rate multipliers apply to data pulses, not to pauses, pilot tones or verification.
 
-Un error de CRC o paquete incompleto significa que no se ha recuperado una copia válida. Evita clipping y comprueba el canal. Usa la detección adaptativa (umbral inicial 0,5 %); prueba menor velocidad si persiste.
+4. Wait for the green border. Stop recording and export a 16-bit PCM WAV.
+5. Open `PARTIDAS.html`, select the WAV and click **Procesar archivo** (Process file). The decoder detects the speed.
+6. If CRC32 verification succeeds, save the offered DSA file.
 
-## 6. Importar una partida al Spectrum
+A CRC error or incomplete packet means a valid copy has not been recovered. Avoid clipping and check the selected audio channel. Use adaptive detection (initial threshold 0.5%); try a lower speed if errors persist.
 
-1. En PARTIDAS.html selecciona un archivo DSA.
-2. Elige velocidad normal, turbo 1,43× o turbo rápido 1,78× y deja inicialmente 5 segundos de pausa entre bloques.
-3. Pulsa Procesar archivo. Guarda el WAV generado; el botón de guardado permite crear otras copias.
-4. Conecta salida de audio del PC a EAR del Spectrum.
-5. En Archive pulsa I. Cuando indique ESPERANDO AUDIO, reproduce el WAV completo desde el principio. No cambies velocidad ni recortes silencios. Prueba sin amplificación extra ni DSP.
-6. Espera borde verde. Pulsa RESET, entra en Archive y verifica el nuevo nombre. L recupera la partida; después RESET y Launch Snapshot en DanSnap.
+## 6. Importing an individual snapshot to the Spectrum
 
-El archivo conserva su nombre y crea una nueva entrada, aunque exista otra con el mismo nombre. Requiere espacio libre. Si hay fallos entre bloques, prueba pausas de 10–15 segundos; si falla desde el inicio, revisa cable, volumen y canal. En algunos Spectrums la señal necesitará ajustes: no existe un único nivel universal. Reduce el volumen de altavoces/monitores si el sonido resulta molesto.
+1. In `PARTIDAS.html`, select a DSA file.
+2. Choose normal speed, 1.43× turbo or 1.78× fast turbo. Start with a five-second pause between blocks.
+3. Click **Procesar archivo** (Process file). Save the generated WAV; the manual save button remains available to create other copies.
+4. Connect the computer's audio output to the Spectrum's EAR socket.
+5. In Archive, press I. When **ESPERANDO AUDIO** (Waiting for audio) appears, play the complete WAV from the beginning. Do not alter playback speed or trim the silences. Initially try without extra amplification or DSP.
+6. Wait for the green border. Press RESET, return to Archive and check that the imported name appears. Press L to restore it, then RESET and Launch Snapshot in original DanSnap.
 
-## 7. Backup completo y restauración
+The imported file retains its name and creates a new entry, even if an entry with the same name already exists. Sufficient free space is required. If errors occur between blocks, try pauses of 10–15 seconds. If reception fails from the start, check the cable, volume and channel. Levels vary between computers and Spectrums. Turn down monitoring speakers if the sound is uncomfortable.
 
-1. Conecta MIC a la entrada del PC y comienza a grabar.
-2. En Archive pulsa B y selecciona velocidad (tabla de la sección 5).
-3. Espera al borde verde, exporta WAV PCM 16 bits.
-4. Abre RECIBIR_ROM.html y selecciona el WAV. Pulsa Recuperar ROMSET. Solo se crea el archivo si los 128 sectores se reciben en orden y verifican CRC32.
-5. Guarda el ROM de 524 288 bytes y conserva el original. La duración del backup depende del contenido y de la velocidad, no hay una duración fija.
-6. Para restaurar, transfiere ese ROM exacto como ROMSET completo. No lo importes ni regeneres con ROM Generator, ya que perderías las partidas.
+## 7. Full flash backup and restoration
 
-B es solo lectura y puede interrumpirse con RESET; una grabación parcial no sirve como backup completo. No extrapoles esta excepción a otras operaciones.
+1. Connect MIC to the computer's audio input and begin recording.
+2. In Archive, press B and choose the transfer speed (see section 5).
+3. Wait until the border turns green and export the recording as 16-bit PCM WAV.
+4. Open `RECIBIR_ROM.html`, choose the WAV and click **Recuperar ROMSET** (Recover ROMSET). A ROM file is created only if all 128 sectors are received in order and pass CRC32 checks.
+5. Save the 524,288-byte ROM file and keep the original safe. Backup duration varies with flash contents and transfer speed.
+6. To restore, transfer that exact ROM file as a full ROMSET. Do not import it into ROM Generator and regenerate it, as that would lose the archived snapshots.
 
-## 8. Extraer partidas de un backup sin el Spectrum
+B is a read-only operation and can be interrupted with RESET. A partial recording cannot serve as a full backup. This exception does not apply to write operations.
 
-Abre PARTIDAS.html y elige un ROM de backup MAX compatible. Pulsa Procesar archivo. Aparecerá la lista de partidas con los botones para guardar sus DSA individuales. Conserva el ROM original intacto. Los DSA se importan en el Spectrum siguiendo la sección 6.
+## 8. Extracting snapshots from a backup without the Spectrum
 
-Las herramientas HTML funcionan localmente. En navegadores compatibles, se abre Guardar como al generar un WAV de importación o recuperar una ROM válida. Si el navegador no ofrece la ventana nativa, se utiliza la descarga habitual: habilita la opción de preguntar dónde guardar archivos si quieres elegir siempre la ruta. Los botones manuales siguen disponibles.
+Open `PARTIDAS.html` and select a compatible MAX backup ROM. Click **Procesar archivo** (Process file). A list of archived snapshots appears with buttons to download their individual DSA files. Keep the original ROM intact. Import DSA files into the Spectrum as described in section 6.
 
-## 9. Compatibilidad y problemas habituales
+Both HTML tools work locally. In supported browsers, a Save As dialog opens after generating a WAV for import or recovering a valid ROM. Otherwise the browser uses its normal download mechanism; enable its option to ask where to save files if you want to choose a destination each time. Manual save buttons remain available.
 
-- MAPA INVALIDO: comprueba que instalaste las tres entradas en orden y sin juegos añadidos. Si persiste, preserva cualquier backup y no fuerces escrituras.
-- No hay captura: realiza primero un snapshot con DanSnap original y el programa en ejecución.
-- Botón rojo sin respuesta en un juego lanzado desde Multiply: esta configuración no permite capturarlo; carga desde cinta/EAR.
-- Archivo no cabe: borra una partida solo tras verificar su copia o libera espacio.
-- Error de audio: anota bloque, fase, pulso y posición. Prueba menor velocidad, grabación PCM sin efectos, canal correcto y 96 kHz para las exportaciones 3×/4×.
-- Al importar DSA, la versión 48K rechaza otros modelos. Los backups de Archive anteriores a 0.5 MAX no se admiten para extracción; migra las partidas con una versión compatible.
-- No se ofrece todavía una versión 128K.
+## 9. Compatibility and troubleshooting
 
-## 10. Créditos
+- **MAPA INVALIDO (Invalid map):** check that the three required entries were installed in order, without additional games. If the error persists, preserve your backups and do not force writes.
+- **No active capture:** first capture a running game or program using original DanSnap.
+- **Red button does not respond in a game launched through Multiply:** this configuration does not support capturing such games; load from tape/EAR instead.
+- **Not enough space:** delete an entry only after verifying its backup, or free space by other means.
+- **Audio error:** note the displayed block, phase, pulse and position. Try a slower speed, unprocessed PCM recording, the correct channel and 96 kHz sampling for 3×/4× exports.
+- The 48K edition rejects DSA files for other models. Archive backups from before 0.5 MAX are not supported for extraction; migrate using a compatible version.
+- A 128K version is planned but is not yet available.
 
-DanSnap Archive es una utilidad independiente. Requiere DanSnap original y un Dandanator compatible. Consulta [CREDITS.md](CREDITS.md) y [LICENSE.txt](LICENSE.txt) y respeta las licencias de los componentes originales. Se distribuye código y MLD del gestor, no ROMSETs ni juegos de terceros.
+## 10. Credits
+
+DanSnap Archive is an independent utility requiring original DanSnap and compatible Dandanator hardware. See [CREDITS.md](CREDITS.md) and [LICENSE.txt](LICENSE.txt). Respect the original components' licences. Only the manager's source and MLD are distributed; third-party ROMSETs and games are not included.

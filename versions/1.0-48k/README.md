@@ -1,67 +1,71 @@
 # DanSnap Archive 48K — v1.0 MAX
 
-Gestor de partidas para ZX Spectrum 48K con Dandanator Mini / Multiply compatible, inspirado en los antiguos dispositivos de captura de memoria. Guarda, comprime, recupera y organiza snapshots en la flash del cartucho, sin depender de una microSD para guardar partidas.
+**English | [Español](README.es.md)**
 
-![Menú del gestor con entradas de ejemplo](MENU_PREVIEW.png)
+A modern take on the Transtape for the ZX Spectrum 48K, using the Dandanator Mini / Multiply as a permanent snapshot archive.
 
-## Funciones
+DanSnap Archive extends the original DanSnap workflow: freeze a running game or program, then compress, name, store and restore multiple snapshots in the cartridge's flash memory. Your saved games survive power-off, and you do not need an SD card or a computer to save or restore them once the ROMSET is installed.
 
-- 356 KiB de almacenamiento dinámico para partidas, de una flash total de 512 KiB.
-- Compresión automática y nombres de hasta 16 caracteres.
-- Guardado, restauración, borrado individual y contador de espacio.
-- Catálogo redundante y comprobaciones CRC32.
-- Exportación e importación de partidas mediante audio.
-- Volcado completo de la flash por MIC, hasta aproximadamente 4× en datos.
-- Importación por EAR en velocidad normal, 1,43× o 1,78×.
-- Herramientas HTML autónomas para Windows, Linux y otros sistemas con navegador moderno.
+![DanSnap Archive menu with example entries](MENU_PREVIEW.png)
 
-## Descarga e instalación
+## Features
 
-Descarga la release **v1.0-48k** y descomprime el ZIP. Necesitas un ZX Spectrum 48K y un Dandanator de 512 KiB compatible con DanSnap. Se ha probado en un ZX Spectrum + (48K) con Multiply Plus V2; no se garantiza compatibilidad con todas las revisiones.
+- 356 KiB of dynamically allocated snapshot storage, out of 512 KiB of flash.
+- Automatic compression on the Z80 and names of up to 16 characters.
+- Save, restore and delete individual snapshots; display used and free space.
+- Redundant catalogue and CRC32 integrity checks.
+- Export and import individual snapshots through the Spectrum's MIC and EAR sockets.
+- Full flash backup via MIC, with data rates of up to approximately 4×.
+- Import via EAR at normal speed, 1.43× or 1.78×.
+- Standalone, offline HTML tools for any modern browser on Windows, Linux and other systems.
 
-En Dandanator ROM Generator 10.4.3 crea un ROMSET nuevo con estas tres entradas, **en este orden**:
+## Download and installation
 
-1. DanSnap original 48K (Extras).
-2. DanSnap Archive 48K 1.0 MAX (MLD incluido).
+Download **[v1.0-48k](https://github.com/juanpuertolla/dansnap-archive/releases/tag/v1.0-48k)** and extract the ZIP. You need a ZX Spectrum 48K and a compatible 512 KiB Dandanator with DanSnap. The software has been tested on a real ZX Spectrum + (48K) with a Multiply Plus V2; compatibility with every hardware revision is not guaranteed.
+
+In Dandanator ROM Generator 10.4.3, create a new ROMSET containing exactly these three entries **in this order**:
+
+1. Original DanSnap 48K (Extras).
+2. DanSnap Archive 48K 1.0 MAX (the included MLD).
 3. Launch Multiply (Extras).
 
-No añadas juegos ni cambies el orden. MAX reserva todo el espacio posible para partidas. Transfiere el ROMSET al dispositivo mediante Multiply o el método compatible con tu equipo.
+Do not add games or change the order. The MAX edition reserves as much space as possible for snapshots. Transfer the ROMSET to your device using Multiply or another method supported by your hardware.
 
-**Importante:** reprogramar la flash borra las partidas existentes. Realiza primero una copia de seguridad.
+**Important:** reprogramming the flash erases existing saved games. Make a backup first.
 
-## Uso rápido
+## Quick start
 
-Carga un juego desde cinta o EAR. Con el programa en ejecución, pulsa el botón rojo y realiza una captura en DanSnap original. Después vuelve al menú con RESET, abre DanSnap Archive y pulsa S para guardarla con un nombre.
+Load a game from tape or via EAR. With the game running, press the red button and capture a snapshot with the original DanSnap. Return to the main menu with RESET, open DanSnap Archive and press S to save the snapshot under a name.
 
-| Tecla | Acción |
+| Key | Action |
 |---|---|
-| Q / A | Subir / bajar |
-| S | Guardar captura como nueva partida |
-| L | Restaurar la partida seleccionada |
-| D | Borrar (segunda D confirma) |
-| C | Comprobar presencia de captura y archivo |
-| B | Exportar flash completa por audio |
-| E | Exportar partida seleccionada por audio |
-| I | Importar partida por audio |
+| Q / A | Move up / down |
+| S | Save the active snapshot as a new entry |
+| L | Restore the selected entry |
+| D | Delete (press D again to confirm) |
+| C | Check whether a capture and archive entry are present |
+| B | Export the entire flash via audio |
+| E | Export the selected snapshot via audio |
+| I | Import a snapshot via audio |
 
-Después de una restauración correcta, pulsa RESET amarillo y selecciona Launch Snapshot en DanSnap original. No interrumpas una operación de escritura.
+After a successful restore, press the yellow RESET button and select Launch Snapshot in the original DanSnap. Never interrupt a flash write operation.
 
-## Herramientas para PC
+## PC tools
 
-- **PARTIDAS.html** (0.8.2): WAV de exportación → DSA; DSA → WAV de importación; ROM MAX → DSA individuales.
-- **RECIBIR_ROM.html** (0.8.2): WAV de copia completa → ROM de 524 288 bytes verificada.
+- **PARTIDAS.html** (0.8.2): exported WAV → DSA; DSA → WAV for import; MAX backup ROM → individual DSA files.
+- **RECIBIR_ROM.html** (0.8.2): full backup WAV → verified 524,288-byte ROM file.
 
-Los datos se procesan localmente. Consulta el [manual completo](MANUAL.md), con instalación, velocidades, solución de problemas y mantenimiento.
+All processing takes place locally. See the [complete English manual](MANUAL.md) or [manual in Spanish](MANUAL.es.md) for installation, transfer rates and troubleshooting. The Spectrum menu and the 0.8.2 HTML tools retain their original Spanish labels; the English manual explains them.
 
-## Capacidad y limitaciones
+## Capacity and limitations
 
-Una captura lógica ocupa 64 KiB antes de comprimir. Cada archivo consume sectores de 4 KiB según su tamaño comprimido. No hay un número fijo de slots: el límite teórico es 89 entradas de un sector, pero los juegos suelen necesitar varios sectores. Una captura que no comprime requiere hasta 68 KiB. No queda espacio reservado a juegos Z80 adicionales.
+A logical capture contains 64 KiB before compression (48 KiB of RAM plus the 16 KiB ROM window). Each entry occupies a variable number of 4 KiB sectors. There is no fixed number of save slots: the theoretical limit is 89 single-sector entries, although games normally need several sectors. An incompressible capture may require up to 68 KiB. No space is reserved for additional Z80 game entries in MAX.
 
-Esta versión es exclusivamente 48K. No captura juegos lanzados desde Multiply en la configuración probada. Conviene capturar con el juego o programa en ejecución, no en BASIC inactivo. Los niveles y velocidades de audio dependen del hardware. Conserva copias fuera del Spectrum.
+This release is for **48K only**. Capturing games launched through Multiply did not work in the tested configuration; load them from tape/EAR instead. Capture while a game or program is running rather than while BASIC is idle. Audio levels and reliable speeds depend on the hardware. Keep backups off the Spectrum. A separate 128K edition is planned.
 
-## Código y licencia
+## Source and licence
 
-El código fuente original, las herramientas HTML, el generador del MLD y las pruebas están incluidos. Para regenerar el MLD:
+The original source, HTML tools, MLD builder and tests are included. To rebuild the MLD:
 
 ```bash
 python -m pip install -r requirements.txt
@@ -69,10 +73,6 @@ python build_dansnap.py
 python test_ui.py
 ```
 
-La versión 1.0 conserva el código ejecutable de la 0.9.1 MAX; solo se actualiza el título del menú. Herramientas receptoras 0.8.2 sin cambios. El programa y herramientas de las versiones previas fueron probados en hardware real; la etiqueta 1.0 se verificó también mediante comparación binaria y prueba de menú en modelo.
+Version 1.0 preserves the executable code of 0.9.1 MAX; only the static menu title has changed. The 0.8.2 receiver tools are unchanged. Earlier builds were tested on real hardware; the 1.0 title update was verified by binary comparison and a model-based menu test.
 
-Proyecto independiente y no oficial. Consulta los [créditos y licencias de
-los proyectos originales](CREDITS.md), el [historial de cambios](CHANGELOG.md)
-y la [licencia completa CC BY-SA 4.0](LICENSE.txt). Los componentes de terceros
-conservan sus propios términos. No se incluyen juegos, snapshots comerciales,
-ROMSETs ni firmware de terceros.
+This is an independent, unofficial project. See the [credits and third-party notices](CREDITS.md), [changelog](CHANGELOG.md) and [full CC BY-SA 4.0 licence](LICENSE.txt). Third-party components retain their own terms. No games, commercial snapshots, ROMSETs or third-party firmware are included.

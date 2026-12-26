@@ -1,16 +1,20 @@
-# DanSnap Archive 48K 1.0 MAX
+# DanSnap Archive 48K v1.0 MAX
 
-Primera versión estable para ZX Spectrum 48K, basada en la versión 0.9.1 MAX probada en hardware real y las herramientas HTML 0.8.2.
+The first stable 48K release: a modern take on the Transtape, using the Dandanator as a persistent archive for named, compressed snapshots. Based on 0.9.1 MAX, tested on real hardware, and the 0.8.2 browser tools.
 
-- 356 KiB para partidas con compresión y asignación dinámica.
-- Nombres personalizados, listado, borrado y espacio libre.
-- Exportación e importación individual.
-- Backup completo de flash con CRC32.
-- Exportación a cinco velocidades (hasta ~4×); importación hasta 1,78×.
-- Interfaz negra y franjas amarillas/negras durante el audio.
+- 356 KiB of dynamically allocated snapshot storage.
+- Custom names, scrolling list, deletion and free-space indicator.
+- Individual snapshot export and import via audio.
+- Full flash backup with CRC32 verification.
+- Five export rates (up to approximately 4×); import up to 1.78×.
+- Black menu and yellow/black audio activity stripes.
 
-**Instalación:** ROM Generator 10.4.3: DanSnap original 48K, Archive MLD y Launch Multiply, exactamente en ese orden, sin juegos adicionales. Reprogramar borra los datos previos: realiza backups.
+**Installation:** in Dandanator ROM Generator 10.4.3, add original DanSnap 48K, Archive MLD and Launch Multiply, in that exact order, without extra games. Reprogramming erases existing data: back it up first.
 
-Incluye MLD, dos herramientas HTML autónomas, manual, código fuente, pruebas y licencia. No incluye ROMSETs, juegos ni firmware ajeno.
+The release ZIP contains the MLD, two standalone HTML tools, the original Spanish manual, source, tests and full licence. English documentation is available in the repository and as a separate documentation download. No third-party ROMSETs, games or firmware are included.
 
-La compatibilidad eléctrica y la velocidad de audio dependen del equipo. La versión 128K queda para una futura release independiente.
+- [English user manual](https://github.com/juanpuertolla/dansnap-archive/blob/main/MANUAL.md)
+- [Manual en español](https://github.com/juanpuertolla/dansnap-archive/blob/main/MANUAL.es.md)
+- [Credits and licence](https://github.com/juanpuertolla/dansnap-archive/blob/main/CREDITS.md)
+
+Audio levels and reliable speeds depend on the hardware. A separate 128K release is planned.
