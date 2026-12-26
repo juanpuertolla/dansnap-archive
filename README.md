@@ -1,12 +1,14 @@
 # DanSnap Archive 48K — v1.0 MAX
 
-**English | [Español](README.es.md)**
+**English** | [Español](README.es.md)
+
+**Downloads:** [English v1.0 MAX (recommended)](https://github.com/juanpuertolla/dansnap-archive/releases/tag/v1.0-48k-en) · [Spanish v1.0 MAX](https://github.com/juanpuertolla/dansnap-archive/releases/tag/v1.0-48k-es)
 
 A modern take on the Transtape for the ZX Spectrum 48K, using the Dandanator Mini / Multiply as a permanent snapshot archive.
 
 DanSnap Archive extends the original DanSnap workflow: freeze a running game or program, then compress, name, store and restore multiple snapshots in the cartridge's flash memory. Your saved games survive power-off, and you do not need an SD card or a computer to save or restore them once the ROMSET is installed.
 
-![DanSnap Archive menu with example entries](versions/1.0-48k/MENU_PREVIEW.png)
+![DanSnap Archive menu with example entries](versions/1.0-48k-en/MENU_PREVIEW.png)
 
 ## Features
 
@@ -21,12 +23,12 @@ DanSnap Archive extends the original DanSnap workflow: freeze a running game or 
 
 ## Download and installation
 
-Download **[v1.0-48k](https://github.com/juanpuertolla/dansnap-archive/releases/tag/v1.0-48k)** and extract the ZIP. You need a ZX Spectrum 48K and a compatible 512 KiB Dandanator with DanSnap. The software has been tested on a real ZX Spectrum + (48K) with a Multiply Plus V2; compatibility with every hardware revision is not guaranteed.
+Download the appropriate edition above and extract the ZIP. You need a ZX Spectrum 48K and a compatible 512 KiB Dandanator with DanSnap. The software has been tested on a real ZX Spectrum + (48K) with a Multiply Plus V2; compatibility with every hardware revision is not guaranteed.
 
 In Dandanator ROM Generator 10.4.3, create a new ROMSET containing exactly these three entries **in this order**:
 
 1. Original DanSnap 48K (Extras).
-2. DanSnap Archive 48K 1.0 MAX (the included MLD).
+2. DanSnap Archive 48K 1.0 MAX (the included MLD for your chosen language).
 3. Launch Multiply (Extras).
 
 Do not add games or change the order. The MAX edition reserves as much space as possible for snapshots. Transfer the ROMSET to your device using Multiply or another method supported by your hardware.
@@ -52,10 +54,10 @@ After a successful restore, press the yellow RESET button and select Launch Snap
 
 ## PC tools
 
-- **PARTIDAS.html** (0.8.2): exported WAV → DSA; DSA → WAV for import; MAX backup ROM → individual DSA files.
-- **RECIBIR_ROM.html** (0.8.2): full backup WAV → verified 524,288-byte ROM file.
+- **DanSnap_Snapshots_v1.0.html** (v1.0): exported WAV → DSA; DSA → WAV for import; MAX backup ROM → individual DSA files.
+- **DanSnap_Audio_Backup_v1.0.html** (v1.0): full backup WAV → verified 524,288-byte ROM file.
 
-All processing takes place locally. See the [complete English manual](MANUAL.md) or [manual in Spanish](MANUAL.es.md) for installation, transfer rates and troubleshooting. The Spectrum menu and the 0.8.2 HTML tools retain their original Spanish labels; the English manual explains them.
+All processing takes place locally. See the [complete English manual](MANUAL.md) or [manual in Spanish](MANUAL.es.md) for installation, transfer rates and troubleshooting. Both the Archive menu and the HTML tools use English labels.
 
 ## Capacity and limitations
 
@@ -68,12 +70,12 @@ This release is for **48K only**. Capturing games launched through Multiply did 
 The original source, HTML tools, MLD builder and tests are included. To rebuild the MLD:
 
 ```bash
-cd versions/1.0-48k
+cd versions/1.0-48k-en
 python -m pip install -r requirements.txt
 python build_dansnap.py
 python test_ui.py
 ```
 
-Version 1.0 preserves the executable code of 0.9.1 MAX; only the static menu title has changed. The 0.8.2 receiver tools are unchanged. Earlier builds were tested on real hardware; the 1.0 title update was verified by binary comparison and a model-based menu test.
+The English edition changes the interface and diagnostic text, and translates the accompanying PC tools. The storage layout, compression and audio protocols remain unchanged. Both the Spanish and English editions have been successfully tested on real Spectrum hardware by the project author. The HTML tools are labelled v1.0 to match the release; their processing logic is unchanged.
 
 This is an independent, unofficial project. See the [credits and third-party notices](CREDITS.md), [changelog](CHANGELOG.md) and [full CC BY-SA 4.0 licence](LICENSE.txt). Third-party components retain their own terms. No games, commercial snapshots, ROMSETs or third-party firmware are included.

@@ -2,10 +2,12 @@
 
 [English](README.md) | **Español**
 
+**Descargas:** [Castellano v1.0 MAX](https://github.com/juanpuertolla/dansnap-archive/releases/tag/v1.0-48k-es) · [English v1.0 MAX](https://github.com/juanpuertolla/dansnap-archive/releases/tag/v1.0-48k-en)
+
 
 Gestor de partidas para ZX Spectrum 48K con Dandanator Mini / Multiply compatible, inspirado en los antiguos dispositivos de captura de memoria. Guarda, comprime, recupera y organiza snapshots en la flash del cartucho, sin depender de una microSD para guardar partidas.
 
-![Menú del gestor con entradas de ejemplo](versions/1.0-48k/MENU_PREVIEW.png)
+![Menú del gestor con entradas de ejemplo](versions/1.0-48k-es/MENU_PREVIEW.png)
 
 ## Funciones
 
@@ -20,7 +22,7 @@ Gestor de partidas para ZX Spectrum 48K con Dandanator Mini / Multiply compatibl
 
 ## Descarga e instalación
 
-Descarga la release [**v1.0-48k**](https://github.com/juanpuertolla/dansnap-archive/releases/tag/v1.0-48k) y descomprime el ZIP. Necesitas un ZX Spectrum 48K y un Dandanator de 512 KiB compatible con DanSnap. Se ha probado en un ZX Spectrum + (48K) con Multiply Plus V2; no se garantiza compatibilidad con todas las revisiones.
+Descarga la release [**v1.0-48k-es**](https://github.com/juanpuertolla/dansnap-archive/releases/tag/v1.0-48k-es) y descomprime el ZIP. Necesitas un ZX Spectrum 48K y un Dandanator de 512 KiB compatible con DanSnap. Se ha probado en un ZX Spectrum + (48K) con Multiply Plus V2; no se garantiza compatibilidad con todas las revisiones.
 
 En Dandanator ROM Generator 10.4.3 crea un ROMSET nuevo con estas tres entradas, **en este orden**:
 
@@ -51,8 +53,8 @@ Después de una restauración correcta, pulsa RESET amarillo y selecciona Launch
 
 ## Herramientas para PC
 
-- **PARTIDAS.html** (0.8.2): WAV de exportación → DSA; DSA → WAV de importación; ROM MAX → DSA individuales.
-- **RECIBIR_ROM.html** (0.8.2): WAV de copia completa → ROM de 524 288 bytes verificada.
+- **DanSnap_Partidas_v1.0.html** (v1.0): WAV de exportación → DSA; DSA → WAV de importación; ROM MAX → DSA individuales.
+- **DanSnap_Copia_ROM_v1.0.html** (v1.0): WAV de copia completa → ROM de 524 288 bytes verificada.
 
 Los datos se procesan localmente. Consulta el [manual completo](MANUAL.es.md), con instalación, velocidades, solución de problemas y mantenimiento.
 
@@ -67,13 +69,13 @@ Esta versión es exclusivamente 48K. No captura juegos lanzados desde Multiply e
 El código fuente original, las herramientas HTML, el generador del MLD y las pruebas están incluidos. Para regenerar el MLD:
 
 ```bash
-cd versions/1.0-48k
+cd versions/1.0-48k-es
 python -m pip install -r requirements.txt
 python build_dansnap.py
 python test_ui.py
 ```
 
-La versión 1.0 conserva el código ejecutable de la 0.9.1 MAX; solo se actualiza el título del menú. Herramientas receptoras 0.8.2 sin cambios. El programa y herramientas de las versiones previas fueron probados en hardware real; la etiqueta 1.0 se verificó también mediante comparación binaria y prueba de menú en modelo.
+La versión 1.0 conserva el código ejecutable de la 0.9.1 MAX; solo se actualiza el título del menú. Las herramientas HTML pasan a llamarse v1.0 sin cambios en su código de procesamiento. El programa y herramientas de las versiones previas fueron probados en hardware real; la etiqueta 1.0 se verificó también mediante comparación binaria y prueba de menú en modelo.
 
 Proyecto independiente y no oficial. Consulta los [créditos y licencias de
 los proyectos originales](CREDITS.es.md), el [historial de cambios](CHANGELOG.es.md)

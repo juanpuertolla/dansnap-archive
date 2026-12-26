@@ -1,6 +1,14 @@
 # Changelog
 
-**English | [Español](CHANGELOG.es.md)**
+## 1.0 MAX — English edition
+
+- English menu, status messages, diagnostic messages and PC tools.
+- Same flash layout, snapshot format and audio transfer protocol as the Spanish edition.
+- Successfully tested on real Spectrum hardware by the project author.
+- English HTML filenames and v1.0 page titles; audio processing logic unchanged.
+
+
+**English edition**
 
 ## 1.0 MAX — 48K
 

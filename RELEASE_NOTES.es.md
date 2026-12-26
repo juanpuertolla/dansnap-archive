@@ -17,3 +17,5 @@ Primera versión estable para ZX Spectrum 48K, basada en la versión 0.9.1 MAX p
 Incluye MLD, dos herramientas HTML autónomas, manual, código fuente, pruebas y licencia. No incluye ROMSETs, juegos ni firmware ajeno.
 
 La compatibilidad eléctrica y la velocidad de audio dependen del equipo. La versión 128K queda para una futura release independiente.
+
+La edición castellana se ha probado en Spectrum real. Las herramientas HTML se identifican ahora como v1.0, sin cambios en los algoritmos de transferencia. La edición inglesa se publica por separado.

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DanSnap Copia ROM v1.0</title>
+<style>
+:root{color-scheme:light dark;font:16px/1.5 system-ui,sans-serif}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:Canvas;color:CanvasText}
+main{width:min(90%,620px);border:1px solid #8886;border-radius:12px;padding:28px;box-sizing:border-box}
+h1{font-size:25px;margin:0 0 8px}p{margin:10px 0 18px}label{display:block;margin:12px 0}
+input,select,button{font:inherit}input[type=number]{width:75px}
+button{padding:10px 16px;border:0;border-radius:6px;background:#2458b8;color:white;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}#status{white-space:pre-wrap;overflow-wrap:anywhere;min-height:48px}
+progress{width:100%;height:14px}small{display:block;margin-top:12px;color:GrayText}
+</style>
+<main>
+<h1>DanSnap Copia ROM v1.0</h1>
+<p>Recupera una copia de la flash del Dandanator desde un archivo WAV grabado con la salida MIC del Spectrum. Detecta automáticamente las cinco velocidades de exportación. Graba a 96 kHz para los modos 4 y 5.</p>
+<label>Grabación WAV (PCM 16 bits)<br><input type="file" id="file" accept=".wav,audio/wav"></label>
+<label>Canal <select id="channel"><option value="0">Izquierdo / mono</option><option value="1">Derecho</option></select></label>
+<label>Umbral de señal (%) <input id="threshold" type="number" value="0.5" min="0.1" max="50" step="0.1"></label>
+<label><input type="checkbox" id="auto" checked> Reintentar automáticamente otros umbrales</label>
+<button id="decode" disabled>Recuperar ROMSET</button>
+<progress id="progress" max="128" value="0"></progress>
+<p id="status" role="status">Selecciona la grabación.</p>
+<button id="save" hidden>Guardar ROMSET (.rom)</button>
+<small>La copia solo se genera si los 128 sectores se reciben en orden y superan CRC32. Todo se procesa localmente, sin internet. Al terminar correctamente se solicita el guardado; si el navegador no permite el diálogo, inicia la descarga normal.</small>
+</main>
+<script>
+"use strict";
+const SECTOR=4096,COUNT=128;
+const crcTable=Uint32Array.from({length:256},(_,i)=>{let x=i;for(let j=0;j<8;j++)x=(x>>>1)^((x&1)?0xedb88320:0);return x>>>0});
+function crc32(data){let c=0xffffffff;for(let v of data)c=(c>>>8)^crcTable[(c^v)&255];return (c^0xffffffff)>>>0}
+const TX_TIMING=[[.48,.16,.83],[.31,.12,.58],[.25,.09,.48],[.157,.055,.34],[.121,.045,.30]];
+const TX_LABELS=["Normal","Turbo 1.4x","Turbo 1.8x","Turbo 3x","Turbo 4x"];
+function exportMode(r){return r>=1.8&&r<=8.3?Math.min(4,Math.max(0,Math.floor((r-1.9)/1.25))):-1}
+class Receiver{
+ constructor(rate,progress=()=>{}){this.rate=rate;this.progress=progress;this.blocks=new Map();this.errors=[];this.pilot=[];this.packet=null;this.bits=0;this.byte=0;this.last=-1;this.mode=0}
+ reset(){this.packet=null;this.bits=0;this.byte=0;this.pilot=[]}
+ pulse(n){
+  if(this.packet===null){
+   if(n>=.00055*this.rate&&n<=.00099*this.rate){this.pilot.push(n);if(this.pilot.length>256)this.pilot.shift()}
+   else if(this.pilot.length>=64){let p=this.pilot.reduce((a,b)=>a+b,0)/this.pilot.length;let mode=exportMode(n/p);if(mode>=0){this.mode=mode;this.p=p;this.packet=[];this.bits=0;this.byte=0}this.pilot=[]}
+   else this.pilot=[];
+   return
+  }
+  let r=n/this.p,[threshold,lo,hi]=TX_TIMING[this.mode];if(r<lo||r>hi){this.errors.push("Pulso inválido; paquete perdido");this.reset();return}
+  this.byte=(this.byte<<1)|+(r>=threshold+(this.mode>=3&&this.bits===0?.027:0));if(++this.bits!==8)return;
+  let b=this.packet;b.push(this.byte);this.bits=0;this.byte=0;
+  if(b.length===2&&(b[0]!==0xd5||b[1]!==0x41)){this.errors.push("Cabecera inválida");this.reset();return}
+  if(b.length===4&&(b[2]>=COUNT||b[3]>1)){this.errors.push("Índice o tipo inválido");this.reset();return}
+  if(b.length<4)return;
+  let size=b[3]?1:SECTOR;
+  if(b.length===4+size+4){
+   let i=b[2],data=b[3]?new Uint8Array(SECTOR).fill(b[4]):Uint8Array.from(b.slice(4,4+size));
+   let c=(b.at(-4)|(b.at(-3)<<8)|(b.at(-2)<<16)|(b.at(-1)<<24))>>>0;
+   if(crc32(data)!==c)this.errors.push("Sector "+i+": CRC32 incorrecto");
+   else if(this.blocks.has(i))this.errors.push("Sector "+i+": duplicado");
+   else{if(i!==this.last+1)this.errors.push("Sector "+i+": secuencia incorrecta");this.blocks.set(i,data);this.last=i;this.progress(this.blocks.size,TX_LABELS[this.mode])}
+   this.reset()
+  }
+ }
+ result(){if(this.errors.length||this.blocks.size!==COUNT)throw Error("Copia NO válida: "+this.blocks.size+"/128 sectores. "+this.errors.slice(0,8).join("; "));
+  let out=new Uint8Array(COUNT*SECTOR);for(let i=0;i<COUNT;i++)out.set(this.blocks.get(i),i*SECTOR);return out}
+}
+function parseWav(buffer){
+ let v=new DataView(buffer),tag=p=>String.fromCharCode(...new Uint8Array(buffer,p,4));
+ if(v.byteLength<44||tag(0)!=="RIFF"||tag(8)!=="WAVE")throw Error("Archivo WAV RIFF no válido");
+ let fmt=null,data=null;
+ for(let p=12;p+8<=v.byteLength;){let id=tag(p),len=v.getUint32(p+4,true);if(p+8+len>v.byteLength)throw Error("WAV truncado");
+  if(id==="fmt "&&len>=16){let q=p+8;fmt={code:v.getUint16(q,true),channels:v.getUint16(q+2,true),rate:v.getUint32(q+4,true),align:v.getUint16(q+12,true),bits:v.getUint16(q+14,true)}}
+  if(id==="data")data={start:p+8,len};p+=8+len+(len&1)
+ }
+ if(!fmt||!data||fmt.code!==1||fmt.bits!==16||fmt.channels<1||fmt.align!==2*fmt.channels||fmt.rate<32000)throw Error("Usa WAV PCM firmado de 16 bits, 44,1, 48 o 96 kHz.");
+ return {...fmt,...data,view:v,frames:Math.floor(data.len/fmt.align)}
+}
+// DanSnap 0.8.1: decode the original recording; never repair or guess bytes.
+// All accepted packets pass their transmitted CRC32, and must be ordered.
+const RX_PROFILES=[
+ {name:"Calibrado",cut:.13,first:.035,pol:.01,low:.035},
+ {name:"Polaridad inversa",cut:.13,first:.035,pol:-.01,low:.035},
+ {name:"Clásico",cut:.121,first:.027,pol:0,low:.035},
+ {name:"Umbral temporal alternativo",cut:.125,first:.035,pol:.01,low:.035},
+ {name:"Alternativo inverso",cut:.125,first:.035,pol:-.01,low:.035}
+];
+async function adaptiveDecode(buffer,ch,threshold,update,auto,kind){
+ const w=parseWav(buffer);if(!Number.isInteger(ch)||ch<0||ch>=w.channels)throw Error("Canal no disponible");
+ if(!Number.isFinite(threshold)||threshold<.1||threshold>50)throw Error("Umbral inválido");
+ const sample=i=>w.view.getInt16(w.start+i*w.align+ch*2,true);
+ const yieldUI=()=>new Promise(r=>setTimeout(r,0)),chunk=1000000;
+ let lo=32767,hi=-32768,total=0;
+ for(let start=0;start<w.frames;start+=chunk){let end=Math.min(w.frames,start+chunk);for(let i=start;i<end;i++){let x=sample(i);if(x<lo)lo=x;if(x>hi)hi=x;total+=x}update("Midiendo audio: "+Math.round(end*100/w.frames)+"%",0);await yieldUI()}
+ if(!w.frames||hi-lo<100)throw Error("Audio vacío o nivel insuficiente");
+ const dc=total/w.frames, accepted=new Map(),used=new Set();
+ const eq=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
+ function add(id,data,at,mode,t,profile){
+  const old=accepted.get(id);
+  if(old){if(!eq(old.data,data)||Math.abs(old.at-at)>w.rate*.10)throw Error("Paquetes duplicados o contradictorios; no se genera archivo");return}
+  accepted.set(id,{data,at});used.add(t+"% / "+profile.name);
+  update(TX_LABELS[mode]+" — CRC32 válidos: "+accepted.size+" / "+(kind===0x41?128:expected()??"?")+" (umbral "+t+"%)",accepted.size);
+ }
+ function expected(){
+  if(kind===0x41)return 128;
+  const h=accepted.get(255);return h?h.data[0]+1:null;
+ }
+ function complete(){
+  let count=expected();if(count===null||accepted.size!==count)return false;
+  const ids=kind===0x41?Array.from({length:128},(_,i)=>i):[255,...Array.from({length:count-1},(_,i)=>i)];
+  if(ids.some(id=>!accepted.has(id)))return false;
+  const packets=ids.map(id=>accepted.get(id));if(packets.some((p,i)=>i>0&&p.at<=packets[i-1].at))throw Error("Orden de paquetes incorrecto");
+  return true;
+ }
+ function scan(edges,signs,t,profile){
+  let pilot=0,sum=0,packet=null,p=0,mode=0,bits=0,byte=0,at=0;
+  let detected=0,has4=false,candidates=[];
+  const reset=()=>{packet=null;pilot=0;sum=0;bits=0;byte=0};
+  for(let j=1;j<edges.length;j++){
+   const n=edges[j]-edges[j-1];
+   if(packet===null){
+    if(n>=.00055*w.rate&&n<=.00099*w.rate){pilot++;sum+=n;continue}
+    if(pilot>=64){p=sum/pilot;mode=exportMode(n/p);if(mode>=0){packet=[];bits=0;byte=0;at=edges[j];detected++;if(mode===4)has4=true}}
+    pilot=0;sum=0;continue;
+   }
+   let r=n/p,[cut,min,max]=TX_TIMING[mode],extra=mode>=3&&bits===0?.027:0;
+   if(mode===4){cut=profile.cut+profile.pol*signs[j];extra=bits===0?profile.first:0;min=profile.low}
+   if(r<min||r>max){reset();continue}
+   byte=(byte<<1)|+(r>=cut+extra);
+   if(++bits!==8)continue;
+   packet.push(byte);bits=0;byte=0;let b=packet;
+   if(b.length===2&&(b[0]!==213||b[1]!==kind)){reset();continue}
+   if(kind===0x41){
+    if(b.length===4&&(b[2]>=128||b[3]>1)){reset();continue}
+    if(b.length<4)continue;let n=b[3]?1:4096;
+    if(b.length!==n+8)continue;
+    let data=b[3]?new Uint8Array(4096).fill(b[4]):Uint8Array.from(b.slice(4,4+n));
+    let crc=(b.at(-4)|(b.at(-3)<<8)|(b.at(-2)<<16)|(b.at(-1)<<24))>>>0;
+    if(crc32(data)===crc)candidates.push({id:b[2],data,at,mode,ordinal:detected-1});
+   }else{
+    if(b.length<3)continue;
+    if(b[2]!==255&&b[2]>=17){reset();continue}
+    let n=b[2]===255?17:4096;
+    if(b.length!==n+7)continue;
+    let data=Uint8Array.from(b.slice(3,3+n)),padded=new Uint8Array(4096).fill(255);padded.set(data);
+    let crc=(b.at(-4)|(b.at(-3)<<8)|(b.at(-2)<<16)|(b.at(-1)<<24))>>>0;
+    if(crc32(padded)===crc&&(b[2]!==255||data[0]>=1&&data[0]<=17&&data.slice(1).every(v=>v>=32&&v<=90)))candidates.push({id:b[2],data,at,mode,ordinal:detected-1});
+   }
+   reset();
+  }
+  // Sector CRC covers payload but not the index. Anchor each accepted index
+  // to the observed physical packet ordinal, preventing a valid payload
+  // with a misdecoded index from being associated with the wrong sector.
+  let count=kind===0x41?128:expected();
+  if(kind===0x42&&count===null){
+   const h=candidates.find(c=>c.ordinal===0&&c.id===255);if(h)count=h.data[0]+1;
+  }
+  if(count!==null&&detected===count){
+   for(const c of candidates){
+    const id=kind===0x41?c.ordinal:c.ordinal===0?255:c.ordinal-1;
+    if(c.id===id)add(c.id,c.data,c.at,c.mode,t,profile);
+   }
+  }
+  return has4;
+ }
+ const trials=[...new Set(auto?[threshold,.5,1,.25,.1,2,4,8,12,16,20]:[threshold])];
+ let attempts=0;
+ for(const t of trials){
+  let h=Math.max(15,(hi-lo)*t/200),upper=dc+h,lower=dc-h;
+  let edges=[],signs=[],state=0;
+  for(let start=0;start<w.frames;start+=chunk){
+   let end=Math.min(w.frames,start+chunk);
+   for(let i=start;i<end;i++){let x=sample(i),s=x>=upper?1:x<=lower?-1:state;if(s!==state){edges.push(i);signs.push(s);state=s}}
+   update("Analizando umbral "+t+"% — CRC32 válidos: "+accepted.size,accepted.size);await yieldUI();
+  }
+  for(const profile of RX_PROFILES){
+   attempts++;const has4=scan(edges,signs,t,profile);
+   if(complete()){
+    update("CRC32 OK — "+accepted.size+" paquetes; "+[...used].join(", "),accepted.size);
+    if(kind===0x41){let out=new Uint8Array(128*4096);for(let i=0;i<128;i++)out.set(accepted.get(i).data,i*4096);return out}
+    let h=accepted.get(255).data;return makeDSA(h.slice(1),Array.from({length:h[0]},(_,i)=>accepted.get(i).data));
+   }
+   await yieldUI();
+   if(!has4)break;
+  }
+ }
+ let count=expected(),missing=kind===0x41?Array.from({length:128},(_,i)=>i).filter(i=>!accepted.has(i)):count===null?[]:[255,...Array.from({length:count-1},(_,i)=>i)].filter(i=>!accepted.has(i));
+ throw Error("Copia NO válida: "+accepted.size+"/"+(count??"?")+" paquetes con CRC32 correcto tras "+attempts+" intentos. "+(missing.length?"Faltan: "+missing.join(", "):"Cabecera o secuencia incompleta."));
+}
+
+async function decodeWav(buffer,ch,threshold=.5,update=()=>{},auto=true){return adaptiveDecode(buffer,ch,threshold,update,auto,0x41)}
+
+// Save only a successfully generated/verified result. Cancellation is not failure.
+async function saveOutput(data,filename){
+ const ext=filename.slice(filename.lastIndexOf(".")).toLowerCase();
+ const type=ext===".wav"?"audio/wav":"application/octet-stream";
+ const description=ext===".wav"?"Audio WAV":ext===".rom"?"ROMSET Dandanator":"Partida DanSnap";
+ const blob=new Blob([data],{type});
+ if(typeof window!=="undefined"&&typeof window.showSaveFilePicker==="function"){
+  let handle;
+  try{
+   handle=await window.showSaveFilePicker({suggestedName:filename,types:[{description,accept:{[type]:[ext]}}]});
+  }catch(e){
+   if(e?.name==="AbortError")return "Guardado cancelado. Puedes guardarlo después con el botón.";
+   // Local file URLs or an expired user gesture can block the native picker.
+   // Fall back to the browser's regular download / Save As behaviour.
+   if(!["SecurityError","NotAllowedError","NotSupportedError","TypeError"].includes(e?.name))return "No se pudo abrir Guardar como: "+(e?.message||e)+". Usa el botón para reintentar.";
+  }
+  if(handle){
+   let writer;
+   try{writer=await handle.createWritable();await writer.write(blob);await writer.close();return "Archivo guardado: "+(handle.name||filename);}
+   catch(e){if(writer)try{await writer.abort()}catch{}return "No se pudo guardar: "+(e?.message||e)+". Usa el botón para reintentar."}
+  }
+ }
+ let url;
+ try{
+  url=URL.createObjectURL(blob);let a=document.createElement("a");a.href=url;a.download=filename;
+  a.style.display="none";document.body.appendChild(a);a.click();a.remove();
+  return "Descarga solicitada: "+filename+".";
+ }catch(e){return "No se pudo iniciar la descarga: "+(e?.message||e)+". Usa el botón para reintentar."}
+ finally{if(url)setTimeout(()=>URL.revokeObjectURL(url),30000)}
+}
+
+if(typeof document!=="undefined"){
+ const $=id=>document.getElementById(id);
+ let result=null,filename="";
+ $("file").onchange=()=>{$("decode").disabled=!$("file").files.length;$("save").hidden=true;result=null;$("progress").value=0;$("status").textContent="Grabación seleccionada."};
+ $("decode").onclick=async()=>{let file=$("file").files[0],t=Number($("threshold").value);if(!file||t<.1||t>50||!Number.isFinite(t))return;
+  $("decode").disabled=true;$("file").disabled=true;$("save").hidden=true;result=null;$("progress").value=0;
+  try{result=await decodeWav(await file.arrayBuffer(),Number($("channel").value),t,(s,n)=>{$("status").textContent=s;$("progress").value=n},$("auto").checked);
+   filename=file.name.replace(/\.wav$/i,"")+".rom";$("status").textContent+="\n¡Copia válida! 524.288 bytes, 128 sectores y CRC32 correctos.";$("save").hidden=false;$("save").disabled=true;
+   try{$("status").textContent+="\n"+await saveOutput(result,filename)}finally{$("save").disabled=false}}
+  catch(e){$("status").textContent=e.message+"\nNo se ha creado ninguna ROM."}
+  finally{$("file").disabled=false;$("decode").disabled=false}
+ };
+ $("save").onclick=async()=>{if(!result)return;$("save").disabled=true;try{$("status").textContent+="\n"+await saveOutput(result,filename)}finally{$("save").disabled=false}}
+}
+if(typeof module!=="undefined")module.exports={Receiver,crc32,decodeWav};
+</script>
+</html>

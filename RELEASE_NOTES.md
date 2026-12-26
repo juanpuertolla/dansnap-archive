@@ -1,20 +1,7 @@
-# DanSnap Archive 48K v1.0 MAX
+# DanSnap Archive 48K v1.0 MAX — English edition
 
-The first stable 48K release: a modern take on the Transtape, using the Dandanator as a persistent archive for named, compressed snapshots. Based on 0.9.1 MAX, tested on real hardware, and the 0.8.2 browser tools.
+UI-only localisation of the 48K MAX release: English Spectrum menu, operation and error messages, HTML tools, and optional Python utilities. Same flash layout (356 KiB available for saves), compressed DSA snapshot format and audio transfer protocols as the Spanish release. Third-party DanSnap, Multiply and ROM Generator are external requirements and have not been modified.
 
-- 356 KiB of dynamically allocated snapshot storage.
-- Custom names, scrolling list, deletion and free-space indicator.
-- Individual snapshot export and import via audio.
-- Full flash backup with CRC32 verification.
-- Five export rates (up to approximately 4×); import up to 1.78×.
-- Black menu and yellow/black audio activity stripes.
+**Testing status:** automated model and audio-format verification; the project author has confirmed that the English build works on real Spectrum hardware, just like the Spanish edition. HTML tools and filenames now use v1.0; processing logic is unchanged. Rebuilding and transferring a ROMSET erases existing saves: export a backup first.
 
-**Installation:** in Dandanator ROM Generator 10.4.3, add original DanSnap 48K, Archive MLD and Launch Multiply, in that exact order, without extra games. Reprogramming erases existing data: back it up first.
-
-The release ZIP contains the MLD, two standalone HTML tools, the original Spanish manual, source, tests and full licence. English documentation is available in the repository and as a separate documentation download. No third-party ROMSETs, games or firmware are included.
-
-- [English user manual](https://github.com/juanpuertolla/dansnap-archive/blob/main/MANUAL.md)
-- [Manual en español](https://github.com/juanpuertolla/dansnap-archive/blob/main/MANUAL.es.md)
-- [Credits and licence](https://github.com/juanpuertolla/dansnap-archive/blob/main/CREDITS.md)
-
-Audio levels and reliable speeds depend on the hardware. A separate 128K release is planned.
+See README.md and MANUAL.md for installation and operation.

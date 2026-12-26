@@ -1,6 +1,6 @@
 # Credits and licences
 
-**English | [Español](CREDITS.es.md)**
+**English edition**
 
 ## DanSnap Archive 48K — v1.0 MAX
 

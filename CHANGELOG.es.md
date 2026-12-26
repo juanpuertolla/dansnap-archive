@@ -1,6 +1,6 @@
 # Cambios
 
-[English](CHANGELOG.md) | **Español**
+**Edición en castellano**
 
 
 ## 1.0 MAX — 48K
@@ -19,3 +19,8 @@ Primera versión estable, basada en la 0.9.1 MAX y las herramientas HTML 0.8.2.
 Respecto de 0.9.1, solo cambia el título estático del gestor; sus rutinas
 ejecutables permanecen idénticas. Compatibilidad: Spectrum 48K con Dandanator
 compatible. La versión 128K se desarrollará por separado.
+
+### Edición castellana v1.0
+
+- Nombres y títulos de las herramientas HTML armonizados con v1.0.
+- Ambas ediciones probadas en Spectrum real; formato y protocolos idénticos.

@@ -1,6 +1,6 @@
 # Manual de usuario — DanSnap Archive 48K 1.0 MAX
 
-[English](MANUAL.md) | **Español**
+**Edición en castellano**
 
 
 ## 1. Antes de empezar
@@ -71,14 +71,14 @@ El catálogo alterna entre dos sectores y utiliza CRC32. Los datos se verifican 
 
 ESPACIO cancela. Los factores de velocidad no incluyen las pausas, los pilotos ni la verificación.
 4. Espera borde verde; detén Audacity y exporta WAV PCM de 16 bits.
-5. Abre PARTIDAS.html, selecciona el WAV y pulsa Procesar archivo. La herramienta detecta la velocidad.
+5. Abre DanSnap_Partidas_v1.0.html, selecciona el WAV y pulsa Procesar archivo. La herramienta detecta la velocidad.
 6. Si la verificación CRC32 es correcta, guarda el DSA ofrecido.
 
 Un error de CRC o paquete incompleto significa que no se ha recuperado una copia válida. Evita clipping y comprueba el canal. Usa la detección adaptativa (umbral inicial 0,5 %); prueba menor velocidad si persiste.
 
 ## 6. Importar una partida al Spectrum
 
-1. En PARTIDAS.html selecciona un archivo DSA.
+1. En DanSnap_Partidas_v1.0.html selecciona un archivo DSA.
 2. Elige velocidad normal, turbo 1,43× o turbo rápido 1,78× y deja inicialmente 5 segundos de pausa entre bloques.
 3. Pulsa Procesar archivo. Guarda el WAV generado; el botón de guardado permite crear otras copias.
 4. Conecta salida de audio del PC a EAR del Spectrum.
@@ -92,7 +92,7 @@ El archivo conserva su nombre y crea una nueva entrada, aunque exista otra con e
 1. Conecta MIC a la entrada del PC y comienza a grabar.
 2. En Archive pulsa B y selecciona velocidad (tabla de la sección 5).
 3. Espera al borde verde, exporta WAV PCM 16 bits.
-4. Abre RECIBIR_ROM.html y selecciona el WAV. Pulsa Recuperar ROMSET. Solo se crea el archivo si los 128 sectores se reciben en orden y verifican CRC32.
+4. Abre DanSnap_Copia_ROM_v1.0.html y selecciona el WAV. Pulsa Recuperar ROMSET. Solo se crea el archivo si los 128 sectores se reciben en orden y verifican CRC32.
 5. Guarda el ROM de 524 288 bytes y conserva el original. La duración del backup depende del contenido y de la velocidad, no hay una duración fija.
 6. Para restaurar, transfiere ese ROM exacto como ROMSET completo. No lo importes ni regeneres con ROM Generator, ya que perderías las partidas.
 
@@ -100,7 +100,7 @@ B es solo lectura y puede interrumpirse con RESET; una grabación parcial no sir
 
 ## 8. Extraer partidas de un backup sin el Spectrum
 
-Abre PARTIDAS.html y elige un ROM de backup MAX compatible. Pulsa Procesar archivo. Aparecerá la lista de partidas con los botones para guardar sus DSA individuales. Conserva el ROM original intacto. Los DSA se importan en el Spectrum siguiendo la sección 6.
+Abre DanSnap_Partidas_v1.0.html y elige un ROM de backup MAX compatible. Pulsa Procesar archivo. Aparecerá la lista de partidas con los botones para guardar sus DSA individuales. Conserva el ROM original intacto. Los DSA se importan en el Spectrum siguiendo la sección 6.
 
 Las herramientas HTML funcionan localmente. En navegadores compatibles, se abre Guardar como al generar un WAV de importación o recuperar una ROM válida. Si el navegador no ofrece la ventana nativa, se utiliza la descarga habitual: habilita la opción de preguntar dónde guardar archivos si quieres elegir siempre la ruta. Los botones manuales siguen disponibles.
 
