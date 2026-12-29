@@ -1,3 +1,16 @@
+# DanSnap Archive MAX
+
+[English](README.md) | [Castellano](README.es.md)
+
+<!-- 128K-RELEASE-1.0 -->
+## Nueva version 128K v1.0 MAX
+
+[Descargar 128K v1.0](https://github.com/juanpuertolla/dansnap-archive/releases/tag/v1.0-128k) | [README 128K](versions/1.0-128k-en/README.es.md) | [Manual 128K](versions/1.0-128k-en/MANUAL.es.md)
+
+276 KiB de almacenamiento dinamico, exportacion AY hasta 4x, importacion EAR y copia completa. Probado en +2 gris con entrada EAR modificada. Las ediciones 48K siguen disponibles abajo.
+
+<!-- END 128K-RELEASE-1.0 -->
+
 # DanSnap Archive 48K — v1.0 MAX
 
 [English](README.md) | **Español**

@@ -1,3 +1,16 @@
+# DanSnap Archive MAX
+
+[English](README.md) | [Espanol](README.es.md)
+
+<!-- 128K-RELEASE-1.0 -->
+## New: 128K v1.0 MAX
+
+[Download 128K v1.0](https://github.com/juanpuertolla/dansnap-archive/releases/tag/v1.0-128k) | [128K README](versions/1.0-128k-en/README.md) | [128K manual](versions/1.0-128k-en/MANUAL.md)
+
+276 KiB of dynamic storage, AY export up to 4x, individual EAR import and full flash backup. Tested on grey +2 with added EAR input. The existing 48K editions remain below.
+
+<!-- END 128K-RELEASE-1.0 -->
+
 # DanSnap Archive 48K — v1.0 MAX
 
 **English** | [Español](README.es.md)
@@ -63,7 +76,7 @@ All processing takes place locally. See the [complete English manual](MANUAL.md)
 
 A logical capture contains 64 KiB before compression (48 KiB of RAM plus the 16 KiB ROM window). Each entry occupies a variable number of 4 KiB sectors. There is no fixed number of save slots: the theoretical limit is 89 single-sector entries, although games normally need several sectors. An incompressible capture may require up to 68 KiB. No space is reserved for additional Z80 game entries in MAX.
 
-This release is for **48K only**. Capturing games launched through Multiply did not work in the tested configuration; load them from tape/EAR instead. Capture while a game or program is running rather than while BASIC is idle. Audio levels and reliable speeds depend on the hardware. Keep backups off the Spectrum. A separate 128K edition is planned.
+This release is for **48K only**. Capturing games launched through Multiply did not work in the tested configuration; load them from tape/EAR instead. Capture while a game or program is running rather than while BASIC is idle. Audio levels and reliable speeds depend on the hardware. Keep backups off the Spectrum. A separate 128K edition is available above.
 
 ## Source and licence
 
