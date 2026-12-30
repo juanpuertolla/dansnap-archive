@@ -95,3 +95,13 @@ los proyectos originales](CREDITS.es.md), el [historial de cambios](CHANGELOG.es
 y la [licencia completa CC BY-SA 4.0](LICENSE.txt). Los componentes de terceros
 conservan sus propios términos. No se incluyen juegos, snapshots comerciales,
 ROMSETs ni firmware de terceros.
+
+<!-- 48K-PLUS2-RELEASE-1.0 -->
+
+## 48K MAX para ZX Spectrum +2 gris - v1.0
+
+[Descargar edición +2](https://github.com/juanpuertolla/dansnap-archive/releases/tag/v1.0-48k-plus2) | [README](versions/1.0-48k-plus2-en/README.es.md) | [Manual](versions/1.0-48k-plus2-en/MANUAL.es.md)
+
+356 KiB para partidas (80 KiB más que 128K MAX), exportación AY hasta 4x e importación EAR individual. Solo para juegos de 48K en BASIC 48K. Requiere el parche incluido para ROM Generator 10.4.3.
+
+<!-- END 48K-PLUS2-RELEASE-1.0 -->

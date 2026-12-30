@@ -92,3 +92,13 @@ python test_ui.py
 The English edition changes the interface and diagnostic text, and translates the accompanying PC tools. The storage layout, compression and audio protocols remain unchanged. Both the Spanish and English editions have been successfully tested on real Spectrum hardware by the project author. The HTML tools are labelled v1.0 to match the release; their processing logic is unchanged.
 
 This is an independent, unofficial project. See the [credits and third-party notices](CREDITS.md), [changelog](CHANGELOG.md) and [full CC BY-SA 4.0 licence](LICENSE.txt). Third-party components retain their own terms. No games, commercial snapshots, ROMSETs or third-party firmware are included.
+
+<!-- 48K-PLUS2-RELEASE-1.0 -->
+
+## 48K MAX for grey ZX Spectrum +2 - v1.0
+
+[Download +2 edition](https://github.com/juanpuertolla/dansnap-archive/releases/tag/v1.0-48k-plus2) | [README](versions/1.0-48k-plus2-en/README.md) | [Manual](versions/1.0-48k-plus2-en/MANUAL.md)
+
+356 KiB of dynamic storage (80 KiB more than native 128K MAX), AY audio export up to 4x and individual EAR import. For 48K games in 48 BASIC only. Requires the included ROM Generator 10.4.3 compatibility patcher.
+
+<!-- END 48K-PLUS2-RELEASE-1.0 -->
